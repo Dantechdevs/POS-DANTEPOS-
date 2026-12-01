@@ -5,7 +5,7 @@
 
     {{-- dp-login-v3 --}}
     <style>
-        body, .right-col { background: radial-gradient(700px 500px at 85% 5%, rgba(99,102,241,.55), transparent 60%), radial-gradient(600px 500px at 0% 100%, rgba(37,99,235,.65), transparent 60%), linear-gradient(160deg,#0A1130,#0F1E5A 55%,#1235A8) !important; background-attachment: fixed !important; }
+        body, .right-col { background: linear-gradient(135deg, #2358d9 0%, #1f6ae4 100%) !important; background-attachment: fixed !important; }
         .right-col { min-height: 100vh; }
         .right-col img[alt="lock"] { display: none; }
         .dp-left { color: #fff; padding-top: 8px; }
