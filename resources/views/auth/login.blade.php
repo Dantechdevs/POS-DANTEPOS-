@@ -2,6 +2,36 @@
 @section('title', __('lang_v1.login'))
 @inject('request', 'Illuminate\Http\Request')
 @section('content')
+
+    {{-- dp-login-v3 --}}
+    <style>
+        body, .right-col { background: radial-gradient(700px 500px at 85% 5%, rgba(99,102,241,.55), transparent 60%), radial-gradient(600px 500px at 0% 100%, rgba(37,99,235,.65), transparent 60%), linear-gradient(160deg,#0A1130,#0F1E5A 55%,#1235A8) !important; background-attachment: fixed !important; }
+        .right-col { min-height: 100vh; }
+        .right-col img[alt="lock"] { display: none; }
+        .dp-left { color: #fff; padding-top: 8px; }
+        .dp-brandrow { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 23px; }
+        .dp-brandrow img { width: 52px; height: 52px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.15), 0 8px 24px rgba(0,0,0,.3); }
+        .dp-badge { font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: #C7D5FF; }
+        .dp-kicker { margin-top: 56px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #7FB0FF; }
+        .dp-h { font-size: 44px; line-height: 1.08; letter-spacing: -.025em; margin: 14px 0 0; font-weight: 800; max-width: 540px; color: #fff; }
+        .dp-h em { font-style: normal; background: linear-gradient(90deg,#FDBA74,#FB923C); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .dp-sub { font-size: 17px; color: #BFD0FF; margin: 16px 0 0; max-width: 460px; line-height: 1.55; }
+        .dp-feat { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 520px; }
+        .dp-fi { padding: 14px; border-radius: 14px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); }
+        .dp-fi b { display: block; font-size: 15px; }
+        .dp-fi span { font-size: 13px; color: #A9BCE8; }
+        .dp-chips { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+        .dp-chip { background: rgba(255,255,255,.96); color: #0B1437; border-radius: 12px; padding: 8px 14px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 28px rgba(3,10,50,.35); }
+        .dp-chip i { color: #16A34A; font-style: normal; margin-right: 6px; }
+        .dp-right > div { border-radius: 26px !important; box-shadow: 0 30px 80px rgba(3,10,50,.4) !important; padding: 34px 36px !important; }
+        .dp-right h1 { font-size: 26px !important; font-weight: 800 !important; letter-spacing: -.02em; }
+        .dp-right input[type=text]:focus, .dp-right input[type=password]:focus { border-color: #2563EB !important; box-shadow: 0 0 0 4px rgba(37,99,235,.12); }
+        .dp-emb { width: 54px; height: 54px; border-radius: 16px; background: linear-gradient(135deg,#4F46E5,#2563EB); display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 10px 24px rgba(37,99,235,.35); }
+        .dp-sec { text-align: center; font-size: 12.5px; color: #7B86A6; }
+        .dp-sec span { color: #16A34A; }
+        .dp-legal { text-align: center; color: #8FA6E0; font-size: 12.5px; margin-top: 18px; }
+        @media (max-width: 991px) { .dp-hero { display: none; } .dp-left { margin-bottom: 14px; } }
+    </style>
     @php
         $username = old('username');
         $password = null;
@@ -28,7 +58,29 @@
         }
     @endphp
     <div class="row">
-        <div class="col-md-4">
+        <div class="col-md-6 dp-left">
+        @if (config('app.env') != 'demo')
+            <div class="dp-brandrow">
+                <img src="{{ asset('images/dantepos-logo.png') }}" alt="{{ config('app.name', 'DantePOS') }}">
+                <span>{{ config('app.name', 'DantePOS') }}</span>
+                <span class="dp-badge hidden-xs">Point of sale for Kenya</span>
+            </div>
+            <div class="dp-hero">
+                <div class="dp-kicker">Retail operations platform</div>
+                <h2 class="dp-h">Run every sale, shelf and shilling from <em>one place</em></h2>
+                <p class="dp-sub">The point of sale built for Kenyan supermarkets, pharmacies and shops.</p>
+                <div class="dp-feat">
+                    <div class="dp-fi"><b>Fast checkout</b><span>Barcode, cash, M-Pesa</span></div>
+                    <div class="dp-fi"><b>Stock control</b><span>Counts, reorder, expiry</span></div>
+                    <div class="dp-fi"><b>eTIMS invoices</b><span>Queued and retried</span></div>
+                    <div class="dp-fi"><b>Live reports</b><span>Profit by product</span></div>
+                </div>
+                <div class="dp-chips">
+                    <span class="dp-chip"><i>&#10003;</i>M-Pesa confirmed</span>
+                    <span class="dp-chip"><i>&#10003;</i>eTIMS invoice sent</span>
+                </div>
+            </div>
+        @endif
         @if (config('app.env') == 'demo')
         
                 @component('components.widget', [
@@ -105,10 +157,11 @@
         
     @endif
         </div>
-        <div class="col-md-4">
+        <div class="col-md-5 dp-right">
             <div
                 class="tw-p-5 md:tw-p-6 tw-mb-4 tw-rounded-2xl tw-transition-all tw-duration-200 tw-bg-white tw-shadow-sm tw-ring-1 tw-ring-gray-200">
                 <div class="tw-flex tw-flex-col tw-gap-4 tw-dw-rounded-box tw-dw-p-6 tw-dw-max-w-md">
+                    <div class="dp-emb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
                     <div class="tw-flex tw-items-center tw-flex-col">
                         <h1 class="tw-text-lg md:tw-text-xl tw-font-semibold tw-text-[#1e1e1e]">
                             @lang('lang_v1.welcome_back')
@@ -199,6 +252,7 @@
                         </button>
                     </form>
 
+                    <div class="dp-sec"><span>&#9679;</span> Secure sign-in &middot; Your session is protected</div>
                     <div class="tw-flex tw-items-center tw-flex-col">
                         <!-- Register Url -->
 
@@ -215,7 +269,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4"></div>
+        <div class="col-md-12 dp-legal">&copy; {{ date('Y') }} {{ config('app.name', 'DantePOS') }} &middot; Built by Dantech Developers</div>
     </div>
 
 @stop
