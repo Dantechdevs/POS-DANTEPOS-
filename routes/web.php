@@ -591,3 +591,12 @@ Route::middleware(['setData', 'auth', 'SetSessionData', 'language', 'timezone'])
     Route::get('/show-notification/{id}', [HomeController::class, 'showNotification']);
     Route::post('/sell/check-invoice-number', [SellController::class, 'checkInvoiceNumber']);
 });
+// DantePOS landing page: demo requests
+Route::post('/demo-request', [\App\Http\Controllers\DemoRequestController::class, 'store'])->middleware('throttle:5,1')->name('demo.request');
+
+// DantePOS landing pages
+Route::get('/pos-for-{slug}', [\App\Http\Controllers\LandingController::class, 'industry'])->where('slug', 'supermarkets|pharmacies|hardware-shops|beauty-salons|retail-shops|wholesale')->name('landing.industry');
+Route::get('/privacy-policy', [\App\Http\Controllers\LandingController::class, 'privacy'])->name('landing.privacy');
+Route::get('/terms', [\App\Http\Controllers\LandingController::class, 'terms'])->name('landing.terms');
+Route::get('/stock-control-checklist', [\App\Http\Controllers\LandingController::class, 'checklist'])->name('landing.checklist');
+Route::get('/sitemap.xml', [\App\Http\Controllers\LandingController::class, 'sitemap'])->name('landing.sitemap');
