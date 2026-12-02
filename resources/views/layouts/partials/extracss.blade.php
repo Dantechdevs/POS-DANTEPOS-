@@ -758,3 +758,6 @@
     .dp-tile { border-radius: 14px !important; width: 48px !important; height: 48px !important; }
     .dp-tile svg { stroke-width: 1.75; }
 </style>
+
+{{-- DantePOS theme: delete this line to return to the original look --}}
+<link rel="stylesheet" href="{{ asset('css/dantepos-theme.css') }}?v={{ @filemtime(public_path('css/dantepos-theme.css')) }}">

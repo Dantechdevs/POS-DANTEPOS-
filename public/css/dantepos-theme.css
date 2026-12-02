@@ -1,19 +1,412 @@
-/* DantePOS top bar theme. Change these two colors to restyle the bar.
-   Violet:  from #5b21b6  to #5b21b6
-   Magenta: from #a21caf  to #a21caf */
+/* DantePOS theme. Visual only: colours, radius, shadows, icon drawings.
+   !important is used because the Tailwind utilities on these elements are !important.
+   The POS sale screen (body.lockscreen) is excluded.
+   To undo: delete the <link> line in layouts/partials/extracss.blade.php */
+
 :root {
-  --dante-bar-from: #6d28d9;
-  --dante-bar-to: #be185d;
+  /* Change these to change the whole look.
+     Teal preset: #0b3d3a / #14665f / #0a2a28 / #14b8a6 / 20,184,166 */
+  --dp-primary: #0f2a4a;
+  --dp-primary-2: #1c4373;
+  --dp-top: #0a1a30;
+  --dp-top-2: #0c1f3a;
+  --dp-accent: #d4a437;
+  --dp-accent-rgb: 212, 164, 55;
+  --dp-radius: 14px;
+  --dp-shadow: 0 1px 2px rgba(15, 42, 74, .06), 0 6px 18px rgba(15, 42, 74, .08);
+
+  /* Icons drawn inline (no internet needed): trending-up and shopping-cart */
+  --dp-ico-trend: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='22 7 13.5 15.5 8.5 10.5 2 17'/%3E%3Cpolyline points='16 7 22 7 22 13'/%3E%3C/svg%3E");
+  --dp-ico-cart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='21' r='1'/%3E%3Ccircle cx='19' cy='21' r='1'/%3E%3Cpath d='M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12'/%3E%3C/svg%3E");
 }
-.dante-topbar {
-  background-image: linear-gradient(to right, var(--dante-bar-from), var(--dante-bar-to)) !important;
+
+/* ===== Top bar ===== */
+body .dante-topbar {
+  background-color: var(--dp-top) !important;
+  background-image: linear-gradient(180deg, var(--dp-top-2) 0%, var(--dp-top) 100%) !important;
+  border-bottom: 1px solid rgba(var(--dp-accent-rgb), .5) !important;
 }
-.dante-logo {
-  background-color: var(--dante-bar-from) !important;
+
+/* Every icon button shares one shape */
+body .dante-topbar .side-bar-collapse,
+body .dante-topbar .small-view-button,
+body .dante-topbar .tw-justify-end > button,
+body .dante-topbar .tw-justify-end > details > summary {
+  background: rgba(255, 255, 255, .06) !important;
+  border-radius: 12px !important;
+  min-height: 40px !important;
+  color: #e8eefc !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10) !important;
+  transition: background .15s ease, box-shadow .15s ease, color .15s ease;
 }
-.dante-topbar [class*="tw-bg-primary-"] {
-  background-color: rgba(255, 255, 255, .14) !important;
+body .dante-topbar .side-bar-collapse:hover,
+body .dante-topbar .small-view-button:hover,
+body .dante-topbar .tw-justify-end > button:hover,
+body .dante-topbar .tw-justify-end > details > summary:hover,
+body .dante-topbar .tw-justify-end > details[open] > summary {
+  background: rgba(255, 255, 255, .13) !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--dp-accent-rgb), .6) !important;
 }
-.dante-topbar [class*="tw-bg-primary-"]:hover {
-  background-color: rgba(255, 255, 255, .26) !important;
+
+/* Date pill */
+body .dante-topbar .tw-justify-end > button:not([id]) {
+  font-weight: 500 !important;
+  letter-spacing: .02em;
+}
+
+/* User: gold icon, bolder name */
+body .dante-topbar summary[data-toggle="popover"] svg { color: var(--dp-accent) !important; }
+body .dante-topbar summary[data-toggle="popover"] span { font-weight: 600 !important; }
+
+/* POS: the main action */
+body .dante-topbar a[href$="/pos/create"] {
+  background: linear-gradient(135deg, #e8c25f, var(--dp-accent)) !important;
+  color: var(--dp-top) !important;
+  font-weight: 700 !important;
+  letter-spacing: .02em;
+  border-radius: 12px !important;
+  min-height: 40px !important;
+  box-shadow: 0 6px 16px rgba(var(--dp-accent-rgb), .35) !important;
+}
+body .dante-topbar a[href$="/pos/create"]:hover { filter: brightness(1.07); }
+
+/* Swapped icons: original SVG hidden, new drawing masked in */
+body .dante-topbar #view_todays_profit svg,
+body .dante-topbar a[href$="/pos/create"] svg { display: none !important; }
+body .dante-topbar #view_todays_profit::before,
+body .dante-topbar a[href$="/pos/create"]::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--dp-ico-trend) center / contain no-repeat;
+  mask: var(--dp-ico-trend) center / contain no-repeat;
+}
+body .dante-topbar a[href$="/pos/create"]::before {
+  -webkit-mask-image: var(--dp-ico-cart);
+  mask-image: var(--dp-ico-cart);
+}
+@media (max-width: 767px) {
+  body .dante-topbar a[href$="/pos/create"]::before { display: none !important; }
+}
+
+/* Sidebar logo block matches the top bar */
+body .dante-logo {
+  background-color: var(--dp-top) !important;
+  background-image: linear-gradient(180deg, var(--dp-top-2) 0%, var(--dp-top) 100%) !important;
+  border-bottom: 1px solid rgba(var(--dp-accent-rgb), .5) !important;
+  color: #fff !important;
+  letter-spacing: .02em;
+}
+
+/* ===== Dashboard and general pages (not the POS sale screen) ===== */
+
+/* Hero band, and the strip behind the second row of cards */
+body:not(.lockscreen) .tw-bg-gradient-to-r:not(.dante-topbar) {
+  background-image: linear-gradient(135deg, var(--dp-primary), var(--dp-primary-2)) !important;
+}
+@media (min-width: 1280px) {
+  body:not(.lockscreen) .tw-bg-gradient-to-r.xl\:tw-bg-none:not(.dante-topbar) {
+    background-image: none !important;
+  }
+}
+
+/* Stat cards: rounded, soft shadow, coloured top accent */
+body:not(.lockscreen) .tw-grid .tw-transition-all.tw-bg-white.tw-rounded-xl {
+  --dp-card: var(--dp-accent);
+  border-radius: var(--dp-radius) !important;
+  box-shadow: inset 0 4px 0 var(--dp-card), 0 0 0 1px rgba(15, 42, 74, .05), var(--dp-shadow) !important;
+  transition: transform .2s ease, box-shadow .2s ease !important;
+}
+body:not(.lockscreen) .tw-grid .tw-transition-all.tw-bg-white.tw-rounded-xl:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: inset 0 4px 0 var(--dp-card), 0 0 0 1px rgba(15, 42, 74, .05), 0 12px 28px rgba(15, 42, 74, .14) !important;
+}
+/* Accent follows the icon colour (browsers without :has() keep the gold accent) */
+body:not(.lockscreen) .tw-grid .tw-transition-all.tw-bg-white.tw-rounded-xl:has(.tw-text-sky-500)    { --dp-card: #0ea5e9; }
+body:not(.lockscreen) .tw-grid .tw-transition-all.tw-bg-white.tw-rounded-xl:has(.tw-text-green-500)  { --dp-card: #22c55e; }
+body:not(.lockscreen) .tw-grid .tw-transition-all.tw-bg-white.tw-rounded-xl:has(.tw-text-yellow-500) { --dp-card: #f59e0b; }
+body:not(.lockscreen) .tw-grid .tw-transition-all.tw-bg-white.tw-rounded-xl:has(.tw-text-red-500)    { --dp-card: #ef4444; }
+
+/* Big numbers */
+body:not(.lockscreen) .tw-grid .tw-font-mono {
+  font-family: inherit !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.01em;
+}
+body:not(.lockscreen) .tw-font-mono.total_sell,
+body:not(.lockscreen) .tw-font-mono.net,
+body:not(.lockscreen) .tw-font-mono.invoice_due,
+body:not(.lockscreen) .tw-font-mono.total_sell_return {
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  color: var(--dp-primary) !important;
+}
+
+/* Boxes keep their coloured top border */
+body:not(.lockscreen) .box {
+  border-radius: var(--dp-radius);
+  box-shadow: var(--dp-shadow);
+}
+
+/* Modals */
+body:not(.lockscreen) .modal-content {
+  border: 0;
+  border-radius: var(--dp-radius);
+  box-shadow: 0 20px 50px rgba(15, 42, 74, .25);
+}
+body:not(.lockscreen) .modal-header { border-radius: var(--dp-radius) var(--dp-radius) 0 0; }
+
+/* Table headers: colours only, so DataTables stay aligned */
+body:not(.lockscreen) .table > thead > tr > th,
+body:not(.lockscreen) table.dataTable thead th {
+  background: #f1f5f9;
+  color: #475569;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+
+/* ===== Top bar colour (overrides the navy above) ===== */
+:root {
+  --dp-bar-a: #6d28d9;   /* left: teal */
+  --dp-bar-b: #be185d;   /* right: deep blue */
+}
+body .dante-topbar,
+body .dante-logo {
+  background-color: var(--dp-bar-a) !important;
+  background-image: linear-gradient(100deg, var(--dp-bar-a) 0%, var(--dp-bar-b) 100%) !important;
+  border-bottom: 2px solid var(--dp-accent) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25) !important;
+}
+/* Logo block is its own colour so brand and bar read as two pieces */
+body .dante-logo {
+  background-image: linear-gradient(180deg, #5b21b6 0%, #6d28d9 100%) !important;
+}
+/* Buttons on the coloured bar */
+body .dante-topbar .side-bar-collapse,
+body .dante-topbar .small-view-button,
+body .dante-topbar .tw-justify-end > button,
+body .dante-topbar .tw-justify-end > details > summary {
+  background: rgba(0, 0, 0, .18) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18) !important;
+}
+
+/* ===== Keep the original top bar icons ===== */
+body .dante-topbar #view_todays_profit svg,
+body .dante-topbar a[href$="/pos/create"] svg { display: inline-block !important; }
+body .dante-topbar #view_todays_profit::before,
+body .dante-topbar a[href$="/pos/create"]::before { content: none !important; display: none !important; }
+
+/* Advance: one consistent stroke weight on every top bar icon */
+body .dante-topbar svg { stroke-width: 1.75; }
+
+/* ===== Top bar polish ===== */
+body .dante-topbar {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 4px 14px rgba(0, 0, 0, .25) !important;
+}
+
+/* Hover lift and press feedback */
+body .dante-topbar .side-bar-collapse,
+body .dante-topbar .small-view-button,
+body .dante-topbar .tw-justify-end > button,
+body .dante-topbar .tw-justify-end > details > summary,
+body .dante-topbar a[href$="/pos/create"] {
+  transition: background .15s ease, box-shadow .15s ease, color .15s ease,
+              transform .15s ease, filter .15s ease !important;
+}
+body .dante-topbar .side-bar-collapse:hover,
+body .dante-topbar .small-view-button:hover,
+body .dante-topbar .tw-justify-end > button:hover,
+body .dante-topbar .tw-justify-end > details > summary:hover,
+body .dante-topbar a[href$="/pos/create"]:hover {
+  transform: translateY(-1px);
+}
+body .dante-topbar .side-bar-collapse:active,
+body .dante-topbar .small-view-button:active,
+body .dante-topbar .tw-justify-end > button:active,
+body .dante-topbar .tw-justify-end > details > summary:active,
+body .dante-topbar a[href$="/pos/create"]:active {
+  transform: translateY(0) scale(.97);
+}
+
+/* POS glow on hover */
+body .dante-topbar a[href$="/pos/create"]:hover {
+  box-shadow: 0 8px 22px rgba(var(--dp-accent-rgb), .55) !important;
+}
+
+/* Gold keyboard focus ring */
+body .dante-topbar button:focus-visible,
+body .dante-topbar summary:focus-visible,
+body .dante-topbar a:focus-visible {
+  outline: 2px solid var(--dp-accent) !important;
+  outline-offset: 2px !important;
+}
+
+/* Date pill: clean aligned digits */
+body .dante-topbar .tw-font-mono {
+  font-family: inherit !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .03em;
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  body .dante-topbar * { transition: none !important; transform: none !important; }
+}
+
+/* ===== Professional pass: one palette across bar, logo, hero ===== */
+:root {
+  --dp-bar-a: #5b21b6;
+  --dp-bar-b: #be185d;
+  --dp-primary: #1e1b4b;     /* hero: deep indigo */
+  --dp-primary-2: #4c1d95;   /* hero: violet, picks up the bar colour */
+  --dp-ink: #1e1b4b;
+}
+body .dante-logo {
+  background-image: linear-gradient(180deg, #4c1d95 0%, #5b21b6 100%) !important;
+}
+
+/* Bell: match the other buttons (found by its icon shape, not a guessed class) */
+body .dante-topbar :is(button, a, summary):has(path[d^="M10 5a2 2 0 1 1 4 0"]) {
+  background: rgba(0, 0, 0, .18) !important;
+  color: #e8eefc !important;
+  border-radius: 12px !important;
+  min-height: 40px !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18) !important;
+}
+body .dante-topbar :is(button, a, summary):has(path[d^="M10 5a2 2 0 1 1 4 0"]):hover {
+  box-shadow: inset 0 0 0 1px rgba(var(--dp-accent-rgb), .6) !important;
+}
+
+/* Glass look on bar buttons */
+body .dante-topbar .tw-justify-end > button,
+body .dante-topbar .tw-justify-end > details > summary {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* User pill: gold ring, tidy spacing */
+body .dante-topbar summary[data-toggle="popover"] {
+  box-shadow: inset 0 0 0 1px rgba(var(--dp-accent-rgb), .45) !important;
+  padding-left: 14px !important;
+  padding-right: 14px !important;
+}
+
+/* Dashboard: crisper cards */
+body:not(.lockscreen) .tw-grid .tw-transition-all.tw-bg-white.tw-rounded-xl .tw-font-mono {
+  color: var(--dp-ink) !important;
+}
+
+/* Page content: buttons, forms, tables, in the same palette */
+body:not(.lockscreen) .btn-primary {
+  background: linear-gradient(135deg, var(--dp-bar-a), #7c3aed);
+  border-color: var(--dp-bar-a);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(91, 33, 182, .25);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+body:not(.lockscreen) .btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(91, 33, 182, .35);
+}
+body:not(.lockscreen) .btn { border-radius: 10px; }
+body:not(.lockscreen) .form-control {
+  border-radius: 10px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+body:not(.lockscreen) .form-control:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, .18);
+}
+body:not(.lockscreen) .table > tbody > tr:hover > td { background: #f5f3ff; }
+
+/* Finishing touches */
+::selection { background: rgba(var(--dp-accent-rgb), .35); }
+* { scrollbar-width: thin; scrollbar-color: #c4b5fd transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #c4b5fd; border-radius: 10px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: #a78bfa; background-clip: content-box; }
+
+
+/* Bell: same glass button as its neighbours */
+body .dante-topbar :is(button, a, summary, div, li):has(> svg path[d^="M10 5a2 2 0 1 1 4 0"]) {
+  background: rgba(0, 0, 0, .18) !important;
+  color: #e8eefc !important;
+  border-radius: 12px !important;
+  min-height: 40px !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18) !important;
+}
+
+/* Bell: same glass button as its neighbours */
+body .dante-topbar :is(button, a, summary, div, li):has(> svg path[d^="M10 5a2 2 0 1 1 4 0"]) {
+  background: rgba(0, 0, 0, .18) !important;
+  color: #e8eefc !important;
+  border-radius: 12px !important;
+  min-height: 40px !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18) !important;
+}
+
+/* ===== Bell: unread badge, hidden when empty ===== */
+body .dante-topbar a#show_unread_notifications { position: relative; }
+body .dante-topbar .notifications_count:empty { display: none !important; }
+body .dante-topbar .notifications_count:not(:empty) {
+  position: absolute !important;
+  top: -5px !important;
+  right: -5px !important;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px !important;
+  border-radius: 999px !important;
+  background: var(--dp-accent) !important;
+  color: #1e1b4b !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 18px !important;
+  text-align: center;
+  box-shadow: 0 0 0 2px #5b21b6;
+}
+
+/* ===== Hero seam: one flat band, no gradient restart ===== */
+body:not(.lockscreen) .tw-bg-gradient-to-r:not(.dante-topbar),
+body:not(.lockscreen) .tw-bg-gradient-to-r.xl\:tw-bg-none:not(.dante-topbar) {
+  background-image: none !important;
+  background-color: #2a1670 !important;
+}
+
+/* ===== Sidebar: matched to AdminlteCustomPresenter markup ===== */
+body #side-bar a {
+  border-radius: 10px !important;
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease !important;
+}
+body #side-bar a:hover {
+  background: #f5f3ff !important;
+  color: #5b21b6 !important;
+}
+
+/* Current page link: violet tint, gold left marker */
+body #side-bar a.tw-bg-gray-200 {
+  background: rgba(124, 58, 237, .10) !important;
+  color: #5b21b6 !important;
+  font-weight: 600 !important;
+  box-shadow: inset 3px 0 0 var(--dp-accent) !important;
+}
+
+/* Open group (a child page is active): soft tint on the group, marker on its header */
+body #side-bar > div.tw-bg-gray-200 {
+  background: #f5f3ff !important;
+  border-radius: 12px !important;
+}
+body #side-bar > div.tw-bg-gray-200 > a.drop_down {
+  color: #5b21b6 !important;
+  font-weight: 600 !important;
+  box-shadow: inset 3px 0 0 var(--dp-accent) !important;
+}
+
+/* Box top line follows the palette */
+body:not(.lockscreen) .box,
+body:not(.lockscreen) .box.box-primary,
+body:not(.lockscreen) .box.box-solid {
+  border-top-color: #7c3aed !important;
 }
