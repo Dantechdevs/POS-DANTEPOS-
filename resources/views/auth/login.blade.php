@@ -8,6 +8,7 @@
         body, .right-col { background: linear-gradient(135deg, #2358d9 0%, #1f6ae4 100%) !important; background-attachment: fixed !important; }
         .right-col { min-height: 100vh; }
         .right-col img[alt="lock"] { display: none; }
+        .right-col .row > .tw-absolute > a:first-child { display: none; }
         .dp-left { color: #fff; padding-top: 8px; }
         .dp-brandrow { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 23px; }
         .dp-brandrow img { width: 52px; height: 52px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.15), 0 8px 24px rgba(0,0,0,.3); }
