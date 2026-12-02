@@ -31,7 +31,7 @@
         .dp-sec { text-align: center; font-size: 12.5px; color: #7B86A6; }
         .dp-sec span { color: #16A34A; }
         .dp-legal { text-align: center; color: #8FA6E0; font-size: 12.5px; margin-top: 18px; }
-        @media (max-height: 960px) and (min-width: 992px) { .right-col { padding-top: 24px !important; padding-bottom: 16px !important; } .dp-right > div { zoom: .78; margin-top: 64px; } .dp-kicker { margin-top: 28px; } .dp-h { font-size: 38px; } .dp-feat { margin-top: 18px; gap: 10px; } .dp-chips { margin-top: 14px; } }
+        @media (max-height: 960px) and (min-width: 992px) { .right-col { padding-top: 24px !important; padding-bottom: 16px !important; } .dp-right > div { zoom: .72; margin-top: 76px; } .dp-kicker { margin-top: 28px; } .dp-h { font-size: 38px; } .dp-feat { margin-top: 18px; gap: 10px; } .dp-chips { margin-top: 14px; } }
         @media (max-width: 991px) { .dp-hero { display: none; } .dp-left { margin-bottom: 14px; } }
     </style>
     @php
