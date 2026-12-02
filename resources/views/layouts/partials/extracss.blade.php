@@ -753,3 +753,8 @@
       cursor: pointer;
     }
   </style>
+<style>
+    /* DantePOS icon style: soft rounded tiles */
+    .dp-tile { border-radius: 14px !important; width: 48px !important; height: 48px !important; }
+    .dp-tile svg { stroke-width: 1.75; }
+</style>
