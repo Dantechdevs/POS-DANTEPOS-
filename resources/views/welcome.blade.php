@@ -6,8 +6,8 @@
     $signinUrl = auth()->check() ? url('/home') : $signin;
     $demoText = auth()->check() ? 'Open the till' : 'Get a Demo';
     $logo = asset('images/dantepos-logo.png');
-    $shotDash = asset('images/screens/dashboard.jpg');
-    $shotPos  = asset('images/screens/pos.jpg');
+    $shotDash = asset('images/landing/dashboard.webp');
+    $shotPos  = asset('images/landing/pos-screen.webp');
     $shotDevices = asset('images/screens/devices.jpg');
 @endphp
 <!doctype html>
@@ -206,6 +206,23 @@ footer{background:#0A0F1F;color:#8F9BB8;text-align:center;padding:26px;font-size
 <h2>A till your cashiers learn in minutes</h2>
 <p class="sub">Search or scan, pick a payment, done. Category and brand buttons keep the fast sellers one tap away.</p>
 <div class="shotbox" style="max-width:1060px;margin:44px auto 0"><img src="{{ $shotPos }}" alt="DantePOS till screen"></div>
+</div></section>
+
+<style>
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1100px;margin:44px auto 0;text-align:left}
+.paygrid figure{margin:0}
+.paygrid figcaption{margin-top:14px;font-size:15px;line-height:1.5;opacity:.85}
+.paygrid figcaption b{display:block;font-size:17px;margin-bottom:4px;opacity:1}
+@media(max-width:800px){.paygrid{grid-template-columns:1fr}}
+</style>
+<section class="tint"><div class="wrap c">
+<div class="k">Payments</div>
+<h2>Take payment the way Kenyans pay</h2>
+<p class="sub">Cash with the change worked out for you, or an M-Pesa STK push sent straight to the customer's phone.</p>
+<div class="paygrid">
+<figure><div class="shotbox"><img src="{{ asset('images/landing/cash-payment.webp') }}" alt="DantePOS cash payment showing change to give" loading="lazy"></div><figcaption><b>Cash, with change worked out</b>Type the amount received or tap a note, and the change to give shows at once.</figcaption></figure>
+<figure><div class="shotbox"><img src="{{ asset('images/landing/mpesa-payment.webp') }}" alt="DantePOS M-Pesa STK push payment" loading="lazy"></div><figcaption><b>M-Pesa STK push</b>Enter the customer's number and send the prompt. You can also record a till payment by its M-Pesa code.</figcaption></figure>
+</div>
 </div></section>
 
 <div class="band"><div class="wrap grid">
