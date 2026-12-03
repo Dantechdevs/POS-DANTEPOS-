@@ -8,6 +8,7 @@
         body, .right-col { background: linear-gradient(135deg, #2358d9 0%, #1f6ae4 100%) !important; background-attachment: fixed !important; }
         .right-col { min-height: 100vh; }
         .right-col img[alt="lock"] { display: none; }
+        .right-col .row > .tw-absolute > a:first-child { display: none; }
         .dp-left { color: #fff; padding-top: 8px; }
         .dp-brandrow { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 23px; }
         .dp-brandrow img { width: 52px; height: 52px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.15), 0 8px 24px rgba(0,0,0,.3); }
@@ -30,6 +31,7 @@
         .dp-sec { text-align: center; font-size: 12.5px; color: #7B86A6; }
         .dp-sec span { color: #16A34A; }
         .dp-legal { text-align: center; color: #8FA6E0; font-size: 12.5px; margin-top: 18px; }
+        @media (max-height: 960px) and (min-width: 992px) { .right-col { padding-top: 24px !important; padding-bottom: 16px !important; } .dp-right > div { zoom: .72; margin-top: 100px; } .dp-kicker { margin-top: 28px; } .dp-h { font-size: 38px; } .dp-feat { margin-top: 18px; gap: 10px; } .dp-chips { margin-top: 14px; } }
         @media (max-width: 991px) { .dp-hero { display: none; } .dp-left { margin-bottom: 14px; } }
     </style>
     @php
