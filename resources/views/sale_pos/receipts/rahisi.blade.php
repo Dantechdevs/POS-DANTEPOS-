@@ -13,7 +13,7 @@
     @if(!empty($receipt_details->logo) && !empty($receipt_details->show_logo))
       <img class="logo" src="{{ $receipt_details->logo }}"><br>
     @endif
-    <span class="b" style="font-size:14px">{{ 'RAHISI SUPERMARKET' }}</span><br>
+    <span class="b" style="font-size:14px">{{ $receipt_details->display_name ?? session('business.name') }}</span><br>
     @if(!empty($receipt_details->address)){!! $receipt_details->address !!}<br>@endif
     @if(!empty($receipt_details->contact))Tel: {{ trim(preg_replace('/^\s*Mobile:\s*/i', '', strip_tags($receipt_details->contact))) }}<br>@endif
     @if(!empty($receipt_details->tax_info1) && $receipt_details->tax_info1 !== 'n/a'){{ $receipt_details->tax_label1 ?? '' }} {{ $receipt_details->tax_info1 }}<br>@endif
@@ -56,7 +56,7 @@
   <div class="hr"></div>
   <div class="c">
     Prices inclusive of VAT where applicable<br>
-    {{ $receipt_details->pd_footer_base ?? ($receipt_details->footer_text ?? 'Thank you for shopping at Rahisi Supermarket') }}
+    {{ $receipt_details->pd_footer_base ?? ($receipt_details->footer_text ?? 'Thank you for shopping at ' . ($receipt_details->display_name ?? session('business.name'))) }}
   </div>
   <div class="c" style="margin-top:4px;text-align:center">
     <img style="height:28px;max-width:70mm;display:block;margin:0 auto" src="data:image/png;base64,{{ DNS1D::getBarcodePNG($receipt_details->invoice_no, 'C128', 1.5, 28) }}">
