@@ -44,8 +44,8 @@
                         style="text-align: left">
                         <a href="{{ url('/') }}">
                             <div
-                                class="lg:tw-w-16 md:tw-h-16 tw-w-12 tw-h-12 tw-flex tw-items-center tw-justify-center tw-mx-auto tw-overflow-hidden tw-p-0.5 tw-mb-4">
-                                <img src="{{ asset('img/logo-small.png')}}" alt="lock" class="tw-object-fill" />
+                                class="tw-flex tw-items-center tw-justify-center tw-overflow-hidden tw-mb-4" style="width:clamp(68px,7vw,96px);height:clamp(68px,7vw,96px);border-radius:50%;background:#fff;box-shadow:0 6px 20px rgba(10,20,80,.35)">
+                                <img src="{{ asset('images/dantepos-logo.png') }}" alt="DantePOS" style="width:100%;height:100%;object-fit:contain" />
                             </div>
                         </a>
                         @if(config('constants.SHOW_REPAIR_STATUS_LOGIN_SCREEN') && Route::has('repair-status'))
