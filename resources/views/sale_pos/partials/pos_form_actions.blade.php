@@ -118,7 +118,7 @@
                 {{-- MPESA BUTTON (DESKTOP VIEW) --}}
                 @if (!Gate::check('disable_express_checkout') || auth()->user()->can('superadmin') || auth()->user()->can('admin'))
                     <button type="button"
-                        class="tw-font-bold tw-text-gray-700 tw-cursor-pointer tw-text-xs md:tw-text-sm tw-flex tw-flex-col tw-items-center tw-justify-center tw-gap-1 no-print pos-express-finalize @if (!array_key_exists('mpesa', $payment_types)) hide @endif"
+                        class="tw-font-bold tw-text-gray-700 tw-cursor-pointer tw-text-xs md:tw-text-sm tw-flex tw-flex-col tw-items-center tw-justify-center tw-gap-1 no-print pos-mpesa-desktop pos-express-finalize @if (!array_key_exists('mpesa', $payment_types)) hide @endif"
                         data-pay_method="mpesa" title="Lipa Na M-PESA">
                         <img src="{{ asset('img/mpesa-logo.png') }}" alt="M-Pesa" style="height:22px;">
                     </button>
@@ -215,3 +215,7 @@
 @endif
 
 @include('sale_pos.partials.edit_shipping_modal')
+
+<style>
+@media (max-width: 767px) { .pos-mpesa-desktop { display: none !important; } }
+</style>
