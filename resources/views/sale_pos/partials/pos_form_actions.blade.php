@@ -217,5 +217,5 @@
 @include('sale_pos.partials.edit_shipping_modal')
 
 <style>
-@media (max-width: 767px) { .pos-mpesa-desktop { display: none !important; } }
+@media (max-width: 767px) { button.pos-mpesa-desktop:not(#_):not(#__) { display: none !important; } }
 </style>
